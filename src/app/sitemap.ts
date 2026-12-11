@@ -1,9 +1,9 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL, getAllContent, absolute } from "@/lib/content";
+import { SITE_URL, getIndexableContent, absolute } from "@/lib/content";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date("2026-11-25");
-  const content = getAllContent().map((a) => ({
+  const now = new Date("2026-12-11");
+  const content = getIndexableContent().map((a) => ({
     url: `${SITE_URL}${a.path}`,
     lastModified: new Date(a.dateModified),
     changeFrequency: (a.isPillar ? "weekly" : "monthly") as

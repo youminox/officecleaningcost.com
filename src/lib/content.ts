@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import categories from "@/data/categories.json";
 import keywordMap from "@/data/keyword_map.json";
+import gscActivePathsData from "@/data/gsc_active_paths.json";
 import cities from "@/data/cities.json";
 
 export const SITE_URL = "https://officecleaningcost.com";
@@ -165,6 +166,41 @@ export function getAllContent(): Article[] {
   cacheByKey = byKey;
   cacheByPillar = byPillar;
   return list;
+}
+
+const gscActiveSet = new Set<string>(gscActivePathsData as string[]);
+let indexablePathCache: Set<string> | null = null;
+
+function getIndexablePathSet(): Set<string> {
+  if (indexablePathCache) return indexablePathCache;
+  const allowed = new Set<string>();
+  const perPillar = new Map<string, number>();
+  for (const a of getAllContent()) {
+    if (
+      a.isPillar ||
+      gscActiveSet.has(a.path) ||
+      Boolean(a.imageUrl && a.imageUrl.startsWith("/img/articles/"))
+    ) {
+      allowed.add(a.path);
+      continue;
+    }
+    const count = perPillar.get(a.pillar) || 0;
+    if (count < 15) {
+      perPillar.set(a.pillar, count + 1);
+      allowed.add(a.path);
+    }
+  }
+  indexablePathCache = allowed;
+  return allowed;
+}
+
+export function isIndexableArticle(a: Article): boolean {
+  return getIndexablePathSet().has(a.path);
+}
+
+export function getIndexableContent(): Article[] {
+  const allowed = getIndexablePathSet();
+  return getAllContent().filter((a) => allowed.has(a.path));
 }
 
 export const getCategories = (): Category[] => categories;

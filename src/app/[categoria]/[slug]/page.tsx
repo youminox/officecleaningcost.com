@@ -6,6 +6,7 @@ import {
   absolute,
   getAllContent,
   getArticle,
+  isIndexableArticle,
 } from "@/lib/content";
 
 export const dynamicParams = false;
@@ -27,6 +28,15 @@ export async function generateMetadata({
   return {
     title: a.seoTitle || a.title,
     description: a.metaDescription || a.excerpt,
+    ...(!isIndexableArticle(a)
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+            googleBot: { index: false, follow: true },
+          },
+        }
+      : {}),
     alternates: { canonical: `${SITE_URL}${a.path}` },
     openGraph: {
       type: "article",
