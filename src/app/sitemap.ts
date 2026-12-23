@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/office-cleaning-cost-calculator/", p: 0.95, f: "weekly" as const },
     { path: "/compare-cleaning-quotes/", p: 0.9, f: "monthly" as const },
     { path: "/about/", p: 0.5, f: "yearly" as const },
+    { path: "/carlos-eden-lingan-borja/", p: 0.6, f: "monthly" as const },
     { path: "/contact/", p: 0.5, f: "yearly" as const },
     { path: "/affiliate-disclosure/", p: 0.4, f: "yearly" as const },
     { path: "/editorial-policy/", p: 0.4, f: "yearly" as const },

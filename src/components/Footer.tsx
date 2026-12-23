@@ -2,7 +2,6 @@ import Link from "next/link";
 import {
   AFFILIATE_DISCLOSURE,
   LEGAL_EMAIL,
-  LEGAL_LINE,
   getCategories,
 } from "@/lib/content";
 
@@ -130,7 +129,16 @@ export default function Footer() {
         </div>
 
         <div className="mt-12 border-t border-white/15 pt-6 text-xs text-white/65 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <p>{LEGAL_LINE}</p>
+          <p>
+            This website is owned by{" "}
+            <Link
+              href="/carlos-eden-lingan-borja/"
+              className="font-semibold text-[#bef264] underline decoration-[#bef264]/50 underline-offset-4 hover:text-white transition"
+            >
+              CARLOS EDEN LINGAN BORJA
+            </Link>
+            .
+          </p>
           <p>
             © {new Date().getFullYear()} OfficeCleaningCost.com · All estimates
             are informational US market benchmarks.

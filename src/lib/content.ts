@@ -7,11 +7,11 @@ import cities from "@/data/cities.json";
 
 export const SITE_URL = "https://officecleaningcost.com";
 export const SITE_NAME = "OfficeCleaningCost.com";
-export const LEGAL_OWNER = "CARLOS LINGAN BORJA";
+export const LEGAL_OWNER = "CARLOS EDEN LINGAN BORJA";
 export const LEGAL_LOCATION = "Lima, Peru";
 export const LEGAL_EMAIL = "info@charlielingan.com";
 export const LEGAL_LINE =
-  "Owned and operated by CARLOS LINGAN BORJA, domiciled in Lima, Peru · Email: info@charlielingan.com";
+  "Owned and operated by CARLOS EDEN LINGAN BORJA, domiciled in Lima, Peru · Email: info@charlielingan.com";
 export const AFFILIATE_DISCLOSURE =
   "As an Amazon Associate I earn from qualifying purchases.";
 export const PUBLISHED = "2026-11-25";
@@ -267,7 +267,8 @@ export const organizationLd = {
 export const personLd = {
   "@type": "Person",
   "@id": `${SITE_URL}/#carlos`,
-  name: "Carlos Lingan Borja",
+  name: "Carlos Eden Lingan Borja",
+  alternateName: "Charlie Lingan",
   jobTitle: "Publisher & Owner",
   address: {
     "@type": "PostalAddress",
@@ -275,5 +276,6 @@ export const personLd = {
     addressCountry: "PE",
   },
   email: LEGAL_EMAIL,
-  url: `${SITE_URL}/about/`,
+  url: "https://charlielingan.com",
+  sameAs: ["https://charlielingan.com"],
 };

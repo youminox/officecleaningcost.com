@@ -6,7 +6,7 @@ import { SITE_URL, LEGAL_OWNER, LEGAL_LOCATION, LEGAL_EMAIL } from "@/lib/conten
 export const metadata: Metadata = {
   title: "Contact Us | OfficeCleaningCost.com",
   description:
-    "Contact CARLOS LINGAN BORJA regarding OfficeCleaningCost.com editorial guides, benchmark data, privacy requests, or advertising.",
+    "Contact CARLOS EDEN LINGAN BORJA regarding OfficeCleaningCost.com editorial guides, benchmark data, privacy requests, or advertising.",
   alternates: { canonical: `${SITE_URL}/contact/` },
 };
 
